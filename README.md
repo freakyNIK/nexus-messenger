@@ -2,18 +2,21 @@
 
 A local-first real-time messaging platform exploring distributed systems, service boundaries, event streaming, scalability and fault tolerance.
 
-**Status:** Foundation in progress; no runnable messaging app yet.
+**Status:** Foundation scaffold committed; local application build/startup verification pending. No authentication or messaging features yet.
 
-## Design direction
-Start with a modular Java/Spring Boot backend and PostgreSQL, then add a React/TypeScript client. Extract a Go real-time gateway, introduce Redis, Kafka and Python workers when justified by concrete requirements. The advanced architecture is planned, not implemented.
+## Initial architecture
+Java 25 / Spring Boot 4.1.3 modular backend, PostgreSQL 17 via Docker Compose, Flyway migrations, JDBC/HikariCP and Actuator health. Planned: React/TypeScript client, Go gateway, Redis, Kafka and Python workers when justified by concrete requirements.
+
+## Run locally
+Follow [development setup](docs/development/setup.md) for prerequisites, database password generation, Compose startup, Maven tests and HTTP smoke test. Backend is bound to loopback port 8080, database to loopback port 5433. No cloud deployment.
 
 ## Project documentation
 - [Roadmap](ROADMAP.md)
 - [Current checkpoint](PROGRESS.md)
 - [Architecture](docs/architecture/overview.md)
 - [Architecture decision](docs/decisions/0001-local-first-modular-monolith.md)
-- [Development setup](docs/development/setup.md)
 - [System design lesson 1](docs/interview-notes/01-requirements-and-capacity.md)
+- [System design lesson 2](docs/interview-notes/02-http-jdbc-and-containers.md)
 - [Agent instructions](AGENTS.md)
 
 ## Cost and security

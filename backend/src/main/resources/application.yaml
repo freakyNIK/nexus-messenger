@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: nexus-messenger
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5433/nexus
+    username: nexus
+    password: ${DB_PASSWORD}
+    hikari:
+      connection-timeout: 3000
+      maximum-pool-size: 5
+server:
+  address: 127.0.0.1
+  port: 8080
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
