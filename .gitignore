@@ -1,0 +1,26 @@
+# Secrets/local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+# Build outputs
+target/
+build/
+dist/
+node_modules/
+.gradle/
+__pycache__/
+.venv/
+.pytest_cache/
+coverage/
+# Local tooling and data
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*.log
+.local/
+data/
