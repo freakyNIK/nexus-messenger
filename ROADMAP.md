@@ -1,8 +1,8 @@
 # Roadmap
 
-Milestones are complete only when their acceptance criteria have been verified. M00 is in progress.
+Milestones are complete only when their acceptance criteria have been verified. M00 is complete; M01 registration is verified and remaining authentication work is in progress.
 
-- [ ] M00 Foundation: repository docs, local toolchain, Spring Boot health endpoint, PostgreSQL Compose connectivity and smoke test.
+- [x] M00 Foundation: repository docs, local toolchain, Spring Boot health endpoint, PostgreSQL Compose connectivity and smoke test.
 - [ ] M01 Auth: registration/login/logout, password hashing, expiring access and revocable rotating refresh tokens, negative tests.
 - [ ] M02 Data design: migrations, conversation/message schema, constraints, indexes, transaction tests and query plans.
 - [ ] M03 Messaging: membership authorization, durable writes, idempotency keys, cursor history, duplicate/unauthorized send tests.

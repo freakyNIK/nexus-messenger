@@ -1,3 +1,6 @@
 # Agent instructions
 
 Build Nexus Messenger as a local-first system design and FAANG interview project. Read PROGRESS.md, ROADMAP.md and relevant ADRs before sessions. Inspect branch and working tree, preserve user changes, explain design trade-offs, implement small increments, test and report actual results. Update progress and relevant docs alongside code at each meaningful checkpoint without a separate reminder. Commit authorized changes, prefer branches/PRs for substantive work, never force-push. No paid resources, AWS provisioning, hosted services, secrets, real user data or metered CI. Begin with Java/Spring Boot modular backend and PostgreSQL; add React/TypeScript, Go gateway, Redis, Kafka and Python incrementally. Use synthetic data and local-only infrastructure. Never claim unimplemented features, unrun tests or invented benchmarks. End with next action and interview practice.
+
+## Interaction pacing
+Give the maintainer one practical step at a time. Wait for their reported verification, resolve blockers before introducing the next step, and keep explanations concise. Save meaningful checkpoints to GitHub without a separate request. Distinguish maintainer-reported passes from independently executed tests.
