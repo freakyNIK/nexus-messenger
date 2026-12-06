@@ -13,6 +13,9 @@ M01 — Authentication: registration increment implemented on feature branch, pe
 - Unit tests for service/controller and registration HTTP smoke script; docs/api/auth.md and lesson 3. Existing V1 migration unchanged.
 - No login/JWT/refresh/logout/protected endpoints yet.
 
+## Latest local startup attempt (2026-12-06)
+- Maintainer reported Spring Boot Maven run failed because port 8080 was already in use; Hikari shut down during application context cleanup. Identify the listener and stop it only if confirmed to be the previous Nexus process, then retry. No database reset or code change indicated. HTTP smoke and Maven test results remain unverified.
+
 ## Next action
 Check git status, fetch origin and switch to feat/m01-registration; retain existing local .env. Confirm javac, Maven and Compose, start existing PostgreSQL, load .env and run Maven test + Spring Boot. Run tests/smoke.sh and tests/registration-smoke.sh from another terminal; report output. Check persisted hash length (not actual hashes). Review/merge PR only after local verification. Then implement login and session/token design.
 
