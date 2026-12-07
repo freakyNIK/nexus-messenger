@@ -1,23 +1,23 @@
 # Current checkpoint
 
-M00 — Foundation: complete (maintainer-reported local verification).
-M01 — Authentication: registration verified; login, JWT access tokens, rotating refresh sessions, logout and protected endpoints remain.
+M00 — Foundation: complete (maintainer-reported).
+M01 — Authentication: registration verified and PR #1 merged; credential verification implemented on feat/m01-login, local tests and merge pending.
 
 ## Verified
-- Fedora KDE, Git and Java 25; Docker hello-world and PostgreSQL Compose execution verified by maintainer.
-- PostgreSQL psql output showed public.flyway_schema_history and public.nexus_user.
-- Registration smoke output: PASS: registration 201, duplicate 409, invalid/malformed 400, public response fields only.
-- Maintainer confirmed foundation HTTP health smoke and Maven unit tests passed. Exact Maven test counts and toolchain version outputs not supplied; agent did not run tests independently.
-- Earlier port conflict and working-directory error resolved.
+- Docker, PostgreSQL schema, foundation HTTP smoke, registration smoke and Maven tests passed as reported by maintainer. Exact Maven counts not supplied.
+- PR #1 merged into main (8b62bd8d773f64e6c178dc56513a6fa8bcdd3c96). Maintainer acknowledged synchronization step.
+- No independent agent runtime test results.
 
-## Implementation
-- Registration uses BCrypt cost 12, input validation, parameterized SQL, database uniqueness and public response fields only.
-- Registration tests, API contract and interview notes are in the repository.
+## New increment
+- POST /api/v1/auth/login validates credentials, retrieves hash by indexed username, verifies with BCrypt, returns public identity only on 200 and generic 401 on invalid credentials.
+- Shared input policy, dummy BCrypt match for valid-shaped unknown usernames, no-store responses; no schema or dependency change.
+- Four new unit tests and login smoke script; existing registration tests retained.
+- No JWT, refresh session, logout, or protected API yet. Success does not establish a session.
 
 ## Next action
-Finish registration PR #1 merge if still open. Synchronize local main with remote without discarding local changes. Then implement credential verification/login and design access and refresh tokens incrementally. One practical step at a time; wait for maintainer verification before the next. No separate reminder needed to update GitHub checkpoints.
+One practical step at a time: stop previous backend (Ctrl+C in its terminal) before switching to feat/m01-login. Check git status, fetch and switch. Wait for confirmation before Maven tests, startup and HTTP smoke checks. Then review/merge PR and design tokens. Checkpoint meaningful outcomes automatically.
 
 ## Limits
-No production deployment, rate limiting, TLS, token issuance or full authentication yet. BCrypt cost provisional; PostgreSQL major image tag and system Maven remain; wrapper/digest pinning deferred. No AWS or paid infrastructure. Do not claim benchmarks or exact test counts without evidence.
+No build or runtime tests executed by agent for login. No production deployment, rate limiting or TLS. Timing mitigation not a constant-time guarantee. Bcrypt cost provisional, PostgreSQL major tag and system Maven remain. No AWS or paid services.
 
-Read AGENTS.md, ROADMAP.md, this file and open PRs when resuming.
+Read AGENTS.md, ROADMAP.md, this file and open PRs on resume.
