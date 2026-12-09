@@ -2,7 +2,7 @@
 
 A local-first real-time messaging platform exploring distributed systems, service boundaries, event streaming, scalability and fault tolerance.
 
-**Status:** Foundation verified locally by maintainer; user registration implemented and smoke-tested. Login, tokens and messaging are not implemented yet.
+**Status:** Foundation verified locally by maintainer; user registration implemented and smoke-tested. Credential verification increment implemented, awaiting local verification; tokens and messaging are not implemented yet.
 
 ## Initial architecture
 Java 25 / Spring Boot 4.1.3 modular backend, PostgreSQL 17 via Docker Compose, Flyway migrations, JDBC/HikariCP and Actuator health. Planned: React/TypeScript client, Go gateway, Redis, Kafka and Python workers when justified by concrete requirements.
@@ -19,6 +19,7 @@ Follow [development setup](docs/development/setup.md) for prerequisites, databas
 - [System design lesson 2](docs/interview-notes/02-http-jdbc-and-containers.md)
 - [Registration API](docs/api/auth.md)
 - [System design lesson 3](docs/interview-notes/03-registration-and-concurrency.md)
+- [System design lesson 4](docs/interview-notes/04-login-and-credential-verification.md)
 - [Agent instructions](AGENTS.md)
 
 ## Cost and security

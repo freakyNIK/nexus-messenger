@@ -1,11 +1,12 @@
 package dev.nexus.messenger.auth;
 
 import java.util.UUID;
+import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 @Repository
-class JdbcUserRepository implements UserRepository {
+class JdbcUserRepository implements UserRepository, CredentialRepository {
     private final JdbcTemplate jdbc;
 
     JdbcUserRepository(JdbcTemplate jdbc) {
@@ -19,5 +20,17 @@ class JdbcUserRepository implements UserRepository {
                 VALUES (?, ?, ?)
                 ON CONFLICT (username) DO NOTHING
                 """, id, username, passwordHash) == 1;
+    }
+
+    @Override
+    public Optional<StoredCredential> findByUsername(String username) {
+        return jdbc.query("""
+                SELECT id, username, password_hash
+                FROM nexus_user
+                WHERE username = ?
+                """, (rs, row) -> new StoredCredential(
+                rs.getObject("id", UUID.class),
+                rs.getString("username"),
+                rs.getString("password_hash")), username).stream().findFirst();
     }
 }
