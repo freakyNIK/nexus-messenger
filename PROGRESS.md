@@ -16,18 +16,19 @@ M01 — Authentication: registration verified and PR #1 merged into main. Login 
 - Shared credential policy, dummy BCrypt match for valid-shaped unknown usernames, no-store responses, four new unit tests and login smoke script. No new dependencies or migrations.
 - No JWT issuance, authenticated session, refresh tokens, logout or protected routes yet.
 
-## Learning checkpoint (2026-12-08)
+## Learning checkpoint (2026-12-09)
 - Maintainer wants to learn actual code, Spring Boot and Java backend concepts from beginner level, not just execute commands. One concept or practical step per turn, then pause. Avoid protracted quizzes and move on when requested.
 - Discussed password hashes, random salts, deterministic verification with the same salt/cost, BCrypt cost. Maintainer correctly reasoned that distinct salts produce distinct hashes and identical inputs produce identical hashes; asked to move beyond hashing.
 - Walked through LoginController.java: Spring beans/IoC, component scanning, constructor injection, @RestController, @RequestMapping, @PostMapping, @RequestBody, Java records/DTOs. Concepts introduced, not all independently assessed.
 - Return expression (ResponseEntity, cache control, body/method chaining) deliberately parked at docs/learning/PARKING_LOT.md.
-- Current file: backend/src/main/java/dev/nexus/messenger/auth/LoginService.java, constructor with CredentialRepository and PasswordEncoder dependencies.
-- Last question: CredentialRepository is an interface; how does Spring choose its implementation? This is the next learning step.
+- Explained interface-based constructor injection, @Repository, type-based bean resolution, loose coupling, and hypothetical multiple implementations with @Primary and @Qualifier. Introduced concepts, not independently assessed.
+- Maintainer requested parking a practical exercise with multiple implementations and using @Primary/@Qualifier later. No extra implementation added yet; see parking lot.
+- Current file for next walkthrough: backend/src/main/java/dev/nexus/messenger/auth/JdbcUserRepository.java, findByUsername method.
 
 ## Next single action
-Explain interface-based constructor injection using CredentialRepository and JdbcUserRepository (@Repository, implements CredentialRepository), and how Spring supplies the bean by type. Use a short actual code excerpt, beginner-level explanation, then pause for confirmation/questions. Do not introduce new commands yet.
+Explain JdbcTemplate and the actual findByUsername method in JdbcUserRepository.java at beginner level, one small concept at a time. Begin with how JdbcTemplate is injected and what it does; pause before explaining query mapping or adding commands.
 
-After that (not in the same turn), trace LoginService.verify and JDBC lookup in small steps, then start the application and run login/regression smoke tests one at a time. Review and merge PR #2 only after verification. JWT/session design follows.
+After that (not in the same turn), finish tracing JDBC lookup and LoginService.verify in small steps, then start the application and run login/regression smoke tests one at a time. Review and merge PR #2 only after verification. JWT/session design follows.
 
 ## Limits
 Login is local-only credential verification; no tokens, rate limiting, TLS or production deployment. Timing mitigation not a constant-time guarantee. BCrypt cost provisional; PostgreSQL major tag and system Maven remain. No AWS or paid resources.
